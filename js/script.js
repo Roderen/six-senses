@@ -1,99 +1,36 @@
+// Portfolio mode: forms are disabled (no backend). Submissions show success UI only.
+window.dataLayer = window.dataLayer || [];
+
 $(function() {
   $(".popup-consultation form").on("submit", function(e) {
     e.preventDefault();
     let t = $(this);
-    var o = new FormData(t[0]);
-    t.addClass("sending"), $.ajax({
-      type: "POST",
-      url: t.attr("action"),
-      data: o,
-      contentType: !1,
-      processData: !1,
-      success: function(e) {
-        $(".popup__form").remove(), $(".popup__thanks").css("display", "block"), t.removeClass("sending"), dataLayer.push({
-          event: "userEvent",
-          eventCategory: "conversions",
-          eventAction: "formSubmit",
-          eventLabel: "allLeads",
-          eventNonInteraction: !1,
-          firingOptions: "oncePerEvent"
-        })
-      },
-      error: function() {
-        alert("Oops... There was an error")
-      }
-    })
+    $(".popup__form").remove();
+    $(".popup__thanks").css("display", "block");
+    t.removeClass("sending");
   })
 }), $(function() {
   $(".popup-brochure form").on("submit", function(e) {
     e.preventDefault();
     let t = $(this);
-    var o = new FormData(t[0]);
-    t.addClass("sending"), $.ajax({
-      type: "POST",
-      url: t.attr("action"),
-      data: o,
-      contentType: !1,
-      processData: !1,
-      success: function(e) {
-        window.location.href = "https://cdn.metropolitan.realestate/brochures/Six-Senses-Residences-The%20Palm-Digital-Brochure.pdf", t.removeClass("sending"), dataLayer.push({
-          event: "userEvent",
-          eventCategory: "conversions",
-          eventAction: "formSubmit",
-          eventLabel: "allLeads",
-          eventNonInteraction: !1,
-          firingOptions: "oncePerEvent"
-        })
-      },
-      error: function() {
-        alert("Oops... There was an error")
-      }
-    })
+    $(".popup__form").remove();
+    $(".popup__thanks").css("display", "block");
+    t.removeClass("sending");
   })
 }), $(function() {
   $(".popup-floor form").on("submit", function(e) {
     e.preventDefault();
     let t = $(this);
-    var o = new FormData(t[0]);
-    t.addClass("sending"), $.ajax({
-      type: "POST",
-      url: t.attr("action"),
-      data: o,
-      contentType: !1,
-      processData: !1,
-      success: function(e) {
-        window.location.href = "https://cdn.metropolitan.realestate/brochures/Six%20Senses%20Residence%20floor%20plans.pdf", t.removeClass("sending"), dataLayer.push({
-          event: "userEvent",
-          eventCategory: "conversions",
-          eventAction: "formSubmit",
-          eventLabel: "allLeads",
-          eventNonInteraction: !1,
-          firingOptions: "oncePerEvent"
-        })
-      },
-      error: function() {
-        alert("Oops... There was an error")
-      }
-    })
+    $(".popup__form").remove();
+    $(".popup__thanks").css("display", "block");
+    t.removeClass("sending");
   })
 }), $(function() {
   $(".footer__form").on("submit", function(e) {
     e.preventDefault();
     let t = $(this);
-    var o = new FormData(t[0]);
-    t.addClass("sending"), $.ajax({
-      type: "POST",
-      url: t.attr("action"),
-      data: o,
-      contentType: !1,
-      processData: !1,
-      success: function(e) {
-        $(".form__succsess").css("display", "flex"), t.removeClass("sending")
-      },
-      error: function() {
-        alert("Oops... There was an error")
-      }
-    })
+    $(".form__succsess").css("display", "flex");
+    t.removeClass("sending");
   })
 });
 const formSuccsess = document.querySelector(".form__succsess");
